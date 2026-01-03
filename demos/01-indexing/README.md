@@ -55,7 +55,7 @@ DROP DATABASE IF EXISTS bigcompany;
 SHOW DATABASES;
 ```
 
-⚠️ **Warning:** This permanently deletes all data in `bigcompany`.
+⚠️ **Warning:** This permanently deletes all data in `bigcompany` database.
 
 `bigcompany` database should no longer appear in the list.
 
@@ -63,7 +63,8 @@ SHOW DATABASES;
 
 ### Step 3: Create and Populate the Database
 
-- Download the `big.sql` file from this repository (`data/big.sql`) if you haven't already.
+> ⚠️ Note: The `big.sql` dataset is intentionally excluded from Git due to size: (File data/big.sql is 329.57 MB; this exceeds GitHub's file size limit of 100.00 MB)
+- Download `data/big.sql` link: [GitHub Release](https://github.com/baldez300/MySQL_database-performance-demos/releases)
 
 - Go to your terminal where the `big.sql` file is located, outside of **MySQL/MariaDB**.
 
@@ -362,7 +363,7 @@ mysqlslap --user=your_username --password \
 
 ## 📎 Files Included
 
-* `big.sql` Database schema and sample data script from the repository (`data/big.sql`)
+* `big.sql` Database schema and sample data script from the repository **release** (`data/big.sql`) link: [GitHub Release](https://github.com/baldez300/MySQL_database-performance-demos/releases)
 * `queries.sql` Benchmark queries for stress testing from the repository (`data/queries.sql`)
 
 ---
