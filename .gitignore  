@@ -2,3 +2,4 @@
 .DS_Store
 # Large SQL datasets (downloaded via GitHub Releases)
 data/big.sql
+data/.DS_Store
