@@ -24,7 +24,7 @@ And the best part? You can follow along, I've added the SQL files in the `repo` 
 
 > "Have you ever wondered why some database queries take FOREVER while others are lightning fast? This demo shows the ONE technique that can make your queries 100 times faster and it’s simpler than you think."
 
-**Database Indexing: From Slow to SUPER FAST**
+### **Database Indexing: From Slow 🐢 →  SUPER FAST 🚀** 
 
 ---
 
@@ -32,7 +32,7 @@ And the best part? You can follow along, I've added the SQL files in the `repo` 
 
 ### Step 1: Verify Existing Databases
 
-- Go to your **Terminal** and connect to MySQL/MariaDB or use a **GUI** tool like **MySQL Workbench**, **DBeaver** or **phpMyAdmin**.
+- Go to your **Terminal** and connect to MySQL/MariaDB Or use a **GUI** tool like: (**MySQL Workbench**, **DBeaver** or **phpMyAdmin**).
 - In this example demo, we use the **Terminal**:
 
 ```bash
@@ -51,13 +51,13 @@ You should see a list of databases, if `bigcompany` exists, we will remove it in
 Remove the database if it already exists so we start with zero data and zero custom indexes.
 
 ```sql
+-- ⚠️ Warning: This permanently deletes all data in `bigcompany` database if it exists.
+
 DROP DATABASE IF EXISTS bigcompany;
 SHOW DATABASES;
 ```
 
-⚠️ **Warning:** This permanently deletes all data in `bigcompany` database.
-
-`bigcompany` database should no longer appear in the list.
+`bigcompany` database should no longer appear in the list now.
 
 ---
 
@@ -157,7 +157,7 @@ A **database index** works like a book index:
 
 ### Key Characteristics
 
-* Stored as a separate, sorted data structure (typically a **B-Tree**), optimized for fast lookups
+* Stored as a separate, sorted data structure (typically a **B-Tree** an indexing structure), optimized for fast lookups
 * Converts **O(n)** linear searches into **O(log n)** indexed lookups
 * Trade-offs:
 
@@ -235,10 +235,10 @@ WHERE PhoneNumber = '041-951114';
 ### Find Calls Made by Employees Named "Virtanen"
 
 ```sql
--- Retrieve CallID and Price for calls made by employees with last name 'Virtanen'
--- Requires JOIN between phonecall and employee tables
--- without proper indexes, this query is SLOW
--- because it scans both tables fully
+-- Retrieve CallID and Price for calls made by employees with last name 'Virtanen'.
+-- Requires JOIN between phonecall and employee tables.
+-- without proper indexes, this query is SLOW.
+-- because it scans both tables fully.
 
 SELECT p.CallID, p.Price
 FROM phonecall p
@@ -259,14 +259,14 @@ WHERE e.LastName = 'Virtanen';
 ```sql
 CREATE INDEX idx_employee_phone ON employee(PhoneNumber);
 
--- Note: we already have idx_last_name ON employee(LastName) and idx_employee_phone ON employee(PhoneNumber)
--- Together, these indexes allow MySQL to use an "Index Nested Loop Join"
+-- Note: we already have idx_last_name ON employee(LastName) & Now idx_employee_phone ON employee(PhoneNumber).
+-- Together, these indexes allow MySQL to use an "Index Nested Loop Join".
 -- Instead of accessing the full table rows, it can satisfy the query using only the indexes.
 ```
 
-✔ Index on `employee.LastName`
-✔ Index on `employee.PhoneNumber`
-✔ Index on `phonecall.PhoneNumber`
+1. Index on `employee.LastName` ✔
+2. Index on `phonecall.PhoneNumber` ✔
+3. Index on `employee.PhoneNumber` ✔
 
 This enables an **Index Nested Loop Join**.
 
@@ -290,9 +290,9 @@ CREATE INDEX idx_phone_number_price
 ON phonecall(PhoneNumber, Price);
 ```
 
-✔ Reads only the index
-✔ Avoids table row access
-✔ Even faster aggregation
+- ✔ Reads only the index
+- ✔ Avoids table row access
+- ✔ Even faster aggregation
 
 ---
 
@@ -306,20 +306,22 @@ DROP INDEX idx_last_name ON employee;
 ```
 
 - Go to your **Terminal** outside of **MySQL/MariaDB**, make sure you have `mysqlslap` installed (`mysqlslap --version`) link to [mysqlslap documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqlslap.html), it usually comes bundled with MySQL/MariaDB installations.
-- Download the `queries.sql` file from this repository (`data/queries.sql`) if you haven't already.
-- The terminal should be in the same directory as `queries.sql`.
+- Download the `queries.sql` file from this repository (`data/queries.sql`) if you haven't already, link: [data/queries.sql](data/queries.sql)
+- The terminal should be in the same directory as `queries.sql` downloaded file.
 - Run the benchmark:
 
 ```bash
 # Parameters explained:
 
+# mysqlslap  : MySQL benchmarking tool / diagnostic program included with the MySQL server binary designed to emulate client load and report the timing of various stages.
+
 # --user=your_username : Your database username
 # --password          : Prompt for your database password
 
 # --concurrency=10    : Simulate 10 users querying simultaneously
-# --iterations=1000   : Run the test 1000 times total
+# --iterations=1000   : Run the test 1000 times total for averaging results
 # --query="queries.sql" : File containing our test queries
-# --create-schema     : Specify which database to use
+# --create-schema     : Specify which database to use (bigcompany)
 
 mysqlslap --user=your_username --password \
   --concurrency=10 \
@@ -346,6 +348,7 @@ mysqlslap --user=your_username --password \
   --query="queries.sql" \
   --create-schema=bigcompany
 ```
+Change `your_username` by your actual database username and provide your own **password** when prompted.
 
 📊 **Dramatic performance improvement under concurrency**
 
@@ -364,7 +367,7 @@ mysqlslap --user=your_username --password \
 ## 📎 Files Included
 
 * `big.sql` Database schema and sample data script from the repository **release** (`data/big.sql`) link: [GitHub Release](https://github.com/baldez300/MySQL_database-performance-demos/releases)
-* `queries.sql` Benchmark queries for stress testing from the repository (`data/queries.sql`)
+* `queries.sql` Benchmark queries for stress testing from the repository (`data/queries.sql`) link: [data/queries.sql](data/queries.sql)
 
 ---
 
@@ -372,4 +375,5 @@ mysqlslap --user=your_username --password \
 
 > A slow database is rarely caused by bad queries, it’s usually caused by **missing indexes**.
 
-Happy optimizing..! 🚀 
+- Happy optimizing..! 🚀 
+- Made with ❤️ by baldez300 (Balde)

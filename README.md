@@ -19,25 +19,18 @@ cd MySQL_database-performance-demos
 - MySQL or MariaDB installed on your machine version 5.7 or higher.
 - Basic knowledge of SQL and database concepts (**SELECT**, **WHERE**, **JOIN**).
 - Terminal or command-line access to run SQL commands.
-- At least `500MB` free disk space for datasets.
+- At least `500MB` free disk space for datasets in the first demo (**01-indexing**).
 - A MySQL client like `MySQL Workbench`, `DBeaver`, or `phpMyAdmin` (**optional but recommended**).
 
 ## Contributing
 Contributions are welcome! If you have ideas for new demos or improvements to existing ones, please open an issue or submit a pull request.
 
-# Database Indexing Performance Demo
+## Database Indexing Performance Demo
 This first demo (**01-indexing**) demonstrates **how database indexes dramatically improve query performance** using a realistic MySQL/MariaDB dataset. The demo is designed for developers building slow-loading `websites` or `applications` and shows, step by step, how proper indexing can make queries **up to 100× faster**.
----
-## 🎯 What This Demo Shows
-Today we're diving into database indexing one of the most POWERFUL optimization techniques in database management.
-By the end of this demo, you will understand:   
-* What database indexes are and **why they matter**
-* How to **identify slow queries**
-* How to **create effective indexes**
-* How indexes affect **JOIN performance**
-* Real, measurable performance improvements using actual data
+
+## 🎯 Data Overview
 
 The demo uses **MySQL/MariaDB** with a dataset containing **thousands of employees** & **phone call records**.
 And the best part? You can follow along, I've added the SQL files in the `repo` so you can try this yourself!
----
+
 #
