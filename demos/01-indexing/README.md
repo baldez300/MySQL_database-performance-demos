@@ -306,7 +306,7 @@ DROP INDEX idx_last_name ON employee;
 ```
 
 - Go to your **Terminal** outside of **MySQL/MariaDB**, make sure you have `mysqlslap` installed (`mysqlslap --version`) link to [mysqlslap documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqlslap.html), it usually comes bundled with MySQL/MariaDB installations.
-- Download the `queries.sql` file from this repository (`data/queries.sql`) if you haven't already, link: [data/queries.sql](data/queries.sql)
+- Download the `queries.sql` file from this repository (`data/queries.sql`) if you haven't already, link: [data/queries.sql](https://github.com/baldez300/MySQL_database-performance-demos/blob/main/data/queries.sql)
 - The terminal should be in the same directory as `queries.sql` downloaded file.
 - Run the benchmark:
 
@@ -367,7 +367,7 @@ Change `your_username` by your actual database username and provide your own **p
 ## 📎 Files Included
 
 * `big.sql` Database schema and sample data script from the repository **release** (`data/big.sql`) link: [GitHub Release](https://github.com/baldez300/MySQL_database-performance-demos/releases)
-* `queries.sql` Benchmark queries for stress testing from the repository (`data/queries.sql`) link: [data/queries.sql](data/queries.sql)
+* `queries.sql` Benchmark queries for stress testing from the repository (`data/queries.sql`) link: [data/queries.sql](https://github.com/baldez300/MySQL_database-performance-demos/blob/main/data/queries.sql)
 
 ---
 
